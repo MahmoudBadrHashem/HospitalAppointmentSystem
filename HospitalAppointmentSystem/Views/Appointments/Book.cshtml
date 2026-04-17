@@ -1,0 +1,101 @@
+﻿@using HospitalAppointmentSystem.Models
+@{
+    var doctor = ViewBag.Doctor as Doctor;
+}
+
+<div class="container mt-4" style="max-width:550px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">📅 Book Appointment —  @doctor.Name</h5>
+            <small>@doctor.Specialization</small>
+        </div>
+
+        <div class="card-body">
+
+            @* Success Message *@
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">✅ @TempData["Success"]</div>
+            }
+
+            @* Error Message *@
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">⚠️ @TempData["Error"]</div>
+            }
+
+            <form method="post" id="bookingForm">
+                <input type="hidden" name="DoctorId" value="@doctor.Id" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Patient Name</label>
+                    <input type="text"
+                           name="PatientName"
+                           class="form-control"
+                           placeholder="Enter full name" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Date</label>
+                    <input type="date"
+                           id="dateInput"
+                           name="Date"
+                           class="form-control"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Time</label>
+                    <select id="timeSelect" name="Time" class="form-control">
+                        <option value="">-- Select Date First --</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    ✅ Complete Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    
+    $("#dateInput").on("change", function () {
+        var date = new Date($(this).val());
+        var day = date.getDay(); 
+
+        if (day === 5 || day === 6) {
+            alert("Appointments are only available Sunday to Thursday.");
+            $(this).val("");
+            $("#timeSelect").html('<option value="">-- Select Date First --</option>');
+            return;
+        }
+
+        var doctorId = $("input[name='DoctorId']").val();
+        $("#timeSelect").html('<option value="">Loading...</option>');
+
+        $.ajax({
+            url: '/Appointments/GetAvailableTimes',
+            type: 'GET',
+            data: { date: $(this).val(), doctorId: doctorId },
+            success: function (data) {
+                var timeSelect = $("#timeSelect");
+                timeSelect.empty();
+
+                if (data.length === 0) {
+                    timeSelect.append('<option value="">No available times</option>');
+                } else {
+                    timeSelect.append('<option value="">-- Select Time --</option>');
+                    $.each(data, function (i, time) {
+                        timeSelect.append('<option value="' + time + '">' + time + '</option>');
+                    });
+                }
+            },
+            error: function () {
+                $("#timeSelect").html('<option value="">Error loading times</option>');
+            }
+        });
+    });
+</script>

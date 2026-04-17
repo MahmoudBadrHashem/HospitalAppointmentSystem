@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">🏥 Welcome to Our Hospital</h1>
+        <p class="text-muted">
+            We provide the best healthcare services with top doctors and modern equipment.
+        </p>
+    </div>
+
+    
+    <div class="text-center mb-5">
+        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3"
+             class="img-fluid rounded shadow"
+             style="max-height:400px; object-fit:cover;">
+    </div>
+
+    
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>👨‍⚕️ Expert Doctors</h5>
+                <p>Highly qualified doctors in all specialties.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>🕒 24/7 Service</h5>
+                <p>Available all day for emergency and appointments.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h5>💊 Modern Equipment</h5>
+                <p>Advanced medical technology for better care.</p>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="text-center mt-5">
+        <a asp-controller="Doctors" asp-action="Index" class="btn btn-primary btn-lg">
+            Book Appointment Now
+        </a>
+    </div>
+
+</div>

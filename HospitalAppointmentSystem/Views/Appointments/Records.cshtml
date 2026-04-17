@@ -1,0 +1,54 @@
+﻿@model List<HospitalAppointmentSystem.Models.AppointmentRecord>
+@{
+    ViewData["Title"] = "Appointment Records";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-4">📋 All Appointment Records</h3>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No appointments booked yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover shadow-sm">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Patient Name</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Booked At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    @foreach (var record in Model)
+                    {
+                        <tr>
+                            <td>@record.Id</td>
+                            <td>@record.PatientName</td>
+                            <td>@record.DoctorName</td>
+                            <td>@record.Specialization</td>
+                            <td>@record.Date.ToString("dd/MM/yyyy")</td>
+                            <td>@record.Time.ToString(@"hh\:mm")</td>
+                            <td>@record.BookedAt.ToString("dd/MM/yyyy hh:mm tt")</td>
+                            <td>
+                                <form asp-action="Delete" method="post">
+                                    <input type="hidden" name="id" value="@record.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
